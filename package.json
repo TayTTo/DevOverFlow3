@@ -2,14 +2,6 @@
   "name": "next15",
   "version": "0.1.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "format": "prettier --write \"app/**/*.{js,ts,html,css}\"",
-    "prepare": "vp config"
-  },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",
     "@mdxeditor/editor": "^3.30.1",
