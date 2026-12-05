@@ -1,0 +1,97 @@
+/*
+  App color scheme + shape. Every color comes from the palette in globals.css @theme.
+  Light values sit in :root, dark values in .dark, and the class names don't change between them.
+
+  Colors (use with bg- / text- / border-):
+    page        page background
+    surface     cards, panels, sidebars
+    field       inputs, secondary buttons, hover backgrounds
+    glass       see-through navbar/modal background (use with backdrop-blur, or just use .ui-glass)
+    line        all borders
+    ink         main text
+    ink-soft    secondary text, placeholders, icons
+    brand       primary button / accent      brand-ink  text on top of brand
+    brand-soft  light brand tint (active tab, selected tag)
+    danger      errors / delete
+
+  Shape (use these, don't build styles by hand):
+    .ui-box      container: surface bg + border + radius
+    .ui-glass    blurred container (navbar, sheet, dialog)
+    .ui-btn      primary button
+    .ui-btn-soft secondary button
+    .ui-input    text input / textarea
+*/
+
+:root {
+  --page: var(--color-light-850);
+  --surface: var(--color-light-900);
+  --field: var(--color-light-800);
+  --glass: color-mix(in oklab, var(--color-light-900) 70%, transparent);
+  --line: var(--color-light-700);
+  --ink: var(--color-dark-200);
+  --ink-soft: color-mix(in oklab, var(--color-light-400), black 30%);
+  --brand: var(--color-primary-500);
+  --brand-ink: var(--color-dark-200); /* dark text on orange reads far better than white (6.8:1 vs 2.8:1) */
+  --brand-soft: var(--color-primary-100);
+  --danger: #dc2626;
+}
+
+.dark {
+  --page: var(--color-dark-200);
+  --surface: var(--color-dark-300);
+  --field: var(--color-dark-400);
+  --glass: color-mix(in oklab, var(--color-dark-300) 70%, transparent);
+  --line: var(--color-dark-400);
+  --ink: var(--color-light-900);
+  --ink-soft: var(--color-light-500);
+  --brand: var(--color-primary-500);
+  --brand-ink: var(--color-dark-200);
+  --brand-soft: color-mix(in oklab, var(--color-primary-500) 15%, transparent);
+  --danger: #f87171;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-field: var(--field);
+  --color-glass: var(--glass);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-danger: var(--danger);
+}
+
+/* One shape for everything: same radius, same 1px border */
+@utility ui-shape {
+  @apply rounded-xl border border-line;
+}
+
+@utility ui-box {
+  @apply ui-shape bg-surface text-ink;
+}
+
+@utility ui-glass {
+  @apply ui-shape bg-glass text-ink backdrop-blur-md;
+}
+
+@utility ui-btn {
+  @apply ui-shape inline-flex items-center justify-center gap-2 px-4 h-10 font-semibold
+    bg-brand text-brand-ink border-brand hover:brightness-110 transition
+    disabled:opacity-50 disabled:pointer-events-none
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+}
+
+@utility ui-btn-soft {
+  @apply ui-shape inline-flex items-center justify-center gap-2 px-4 h-10 font-medium
+    bg-field text-ink hover:border-brand transition
+    disabled:opacity-50 disabled:pointer-events-none
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+}
+
+@utility ui-input {
+  @apply ui-shape w-full px-4 h-10 bg-field text-ink placeholder:text-ink-soft
+    outline-none focus:border-brand;
+}
