@@ -47,7 +47,8 @@
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^5",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
-    "vite-plus": "1.7.0"
+    "vite-plus": "1.7.0",
+    "vite-tsconfig-paths": "^6.1.1"
   },
   "overrides": {
     "@types/react": "19.1.2",
@@ -61,4 +62,3 @@
     "start": "node .output/server/index.mjs"
   }
 }
-

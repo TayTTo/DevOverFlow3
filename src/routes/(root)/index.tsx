@@ -1,7 +1,6 @@
-import { auth } from "@/auth";
-import QuestionCard from "@/components/cards/QuestionCard";
-import HomeFilter from "@/components/filter/HomeFilter";
-import LocalSearch from "@/components/search/LocalSearch";
+// import QuestionCard from "@/components/cards/QuestionCard";
+// import HomeFilter from "@/components/filter/HomeFilter";
+// import LocalSearch from "@/components/search/LocalSearch";
 import { Button } from "@/components/ui/button";
 import ROUTES from "@/constansts/routes";
 import Link from "next/link";
@@ -63,10 +62,10 @@ const questions = [
 	},
 ];
 
-interface SearchParams {
+/* interface SearchParams {
 	searchParams: Promise<{ [key: string]: string }>;
-}
-const Home = async ({ searchParams }: SearchParams) => {
+}  */
+/* const Home = async ({ searchParams }: SearchParams) => {
   const session = await auth();
   console.log("Session: ", session);
 	const { query = "", filter = "" } = await searchParams;
@@ -108,4 +107,26 @@ const Home = async ({ searchParams }: SearchParams) => {
 	);
 };
 
-export default Home;
+export default Home; */
+
+import { createFileRoute } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/(root)/")({
+  component: Home,
+});
+
+function Home() {
+  return (
+		<>
+			<section className="flex flex-col-reverse sm:flex-row justify-between w-full sm:items-center">
+				<h1 className="h1-bold text-dark100_light900">All questions</h1>
+				<Button
+					className="primary-gradient min-h-[46px] px-4 py-3 text-light-900"
+					asChild
+				>
+        Hello
+				</Button>
+			</section>
+		</>
+  )
+}
