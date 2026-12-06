@@ -39,8 +39,8 @@
 
   --breakpoint-xs: 420px;
 
-  --font-inter: var(--font-inter);
-  --font-space-grotesk: var(--font-space-grotesk);
+  --font-inter: 'Inter Variable', sans-serif;
+  --font-space-grotesk: 'Space Grotesk Variable', sans-serif;
 }
 
 /*
