@@ -29,6 +29,7 @@ Step-by-step plan to migrate DevOverFlow3 from Next.js 15 to TanStack Start. Do 
 - [08 — middleware.ts → route guards](tanstack-migration-steps/08-protect-routes.md)
 - [09 — Environment variables](tanstack-migration-steps/09-env-vars.md)
 - [10 — Remove Next.js and final check](tanstack-migration-steps/10-cleanup-and-verify.md)
+- [11 — Learn each pattern once, delegate the repetition](tanstack-migration-steps/11-learn-one-delegate-rest.md)
 
 ## git/
 Everyday Git workflow.
