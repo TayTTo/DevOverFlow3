@@ -124,7 +124,7 @@ function Home() {
 					className="primary-gradient min-h-[46px] px-4 py-3 text-light-900"
 					asChild
 				>
-        Hello
+        <a>Hello</a>
 				</Button>
 			</section>
 		</>
