@@ -3,7 +3,6 @@ import NavLinks from "./navbar/NavLinks";
 import Link from "next/link";
 import ROUTES from "@/constansts/routes";
 import { Button } from "../ui/button";
-import Image from "next/image";
 
 const LeftSideBar = () => {
 	return (
@@ -12,7 +11,7 @@ const LeftSideBar = () => {
 			<div className="flex flex-col gap-1.5">
 				<Button className="w-full small-medium light-border-2 btn-tertiary text-dark400_light900 min-h-[41px] rounded-lg border py-3 shadow-none ">
 					<Link href={ROUTES.SIGN_IN}>
-						<Image
+						<img
 							src={"/icons/account.svg"}
 							alt="Account"
 							width={20}
@@ -24,7 +23,7 @@ const LeftSideBar = () => {
 				</Button>
         <Button className="w-full small-medium light-border-2 btn-tertiary text-dark400_light900 min-h-[41px] rounded-lg border py-3 shadow-none ">
 					<Link href={ROUTES.SIGN_UP}>
-						<Image
+						<img
 							src={"/icons/sign-up.svg"}
 							alt="Signup"
 							width={20}

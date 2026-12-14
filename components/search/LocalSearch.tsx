@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { Input } from "../ui/input";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -39,7 +38,7 @@ const LocalSearch = ({ route, placeholder, otherClasses }: searchProps) => {
   }, [searchParams, searchQuery, router, route, pathname]);
   return (
     <div className="flex items-center gap-2.5 background-light800_darkgradient rounded-[10px] border-1 p-4 h-[56px] w-full light-border-2">
-      <Image src={"/icons/search.svg"} alt="Search" width={20} height={20} />
+      <img src={"/icons/search.svg"} alt="Search" width={20} height={20} />
       <Input
         value={searchQuery}
         placeholder={placeholder}

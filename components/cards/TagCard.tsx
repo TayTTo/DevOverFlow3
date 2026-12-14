@@ -3,7 +3,6 @@ import { getDeviconClassName } from "@/lib/utils";
 import Link from "next/link";
 import React from "react";
 import { Badge } from "../ui/badge";
-import Image from "next/image";
 
 interface tagProps {
   _id: string;
@@ -38,7 +37,7 @@ const TagCard = ({
           <span>{name}</span>
         </div>
         {remove && (
-          <Image
+          <img
             src="/icons/close.svg"
             width={12}
             height={12} 

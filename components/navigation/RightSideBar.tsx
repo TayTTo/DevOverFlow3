@@ -1,5 +1,4 @@
 import ROUTES from "@/constansts/routes";
-import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import TagCard from "../cards/TagCard";
@@ -39,7 +38,7 @@ const RightSideBar = () => {
 							<div key={_id}>
 								<Link href={ROUTES.PROFILE(_id)} className="flex">
 									<p>{title}</p>
-									<Image
+									<img
 										src={"/icons/chevron-right.svg"}
 										width={20}
 										height={20}

@@ -1,7 +1,6 @@
 "use client"
 import React from 'react'
 import { Button } from '../ui/button'
-import Image from 'next/image'
 import { toast } from 'sonner'
 import { signIn } from 'next-auth/react'
 import ROUTES from '@/constansts/routes'
@@ -28,11 +27,11 @@ const SocialAuthForm = () => {
   return (
     <div className='flex mt-10 flex-wrap gap-2.5'>
       <Button className={buttonClass} onClick={() => handleSignin("github")}>
-        <Image src={"/icons/github.svg"} alt='github logo' width={20} height={20} className='invert-colors mr-2.5 object-contain' />
+        <img src={"/icons/github.svg"} alt='github logo' width={20} height={20} className='invert-colors mr-2.5 object-contain' />
         <span>Login with Github</span>
       </Button>
       <Button className={buttonClass} onClick={() => handleSignin("google")}>
-        <Image src={"/icons/google.svg"} alt='github logo' width={20} height={20} className='mr-2.5 object-contain' />
+        <img src={"/icons/google.svg"} alt='github logo' width={20} height={20} className='mr-2.5 object-contain' />
         <span>Login with Google</span>
       </Button>
     </div>

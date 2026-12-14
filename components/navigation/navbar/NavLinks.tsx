@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import { sideBarLinks } from "@/constansts";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { SheetClose } from "@/components/ui/sheet";
@@ -27,7 +26,7 @@ const NavLinks = ({ isMobileNav = false }: { isMobileNav?: boolean }) => {
 							"flex items-center justify-start gap-4 bg-transparent p-4",
 						)}
 					>
-						<Image
+						<img
 							src={item.imgUrl}
 							width={16}
 							height={16}

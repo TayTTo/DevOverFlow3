@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 interface Props {
@@ -23,7 +22,7 @@ const Metric = ({
 }: Props) => {
   const metricContent = (
     <>
-      <Image
+      <img
         src={imgUrl}
         width={16}
         height={16}

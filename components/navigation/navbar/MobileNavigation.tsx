@@ -1,4 +1,3 @@
-import Image from "next/image"
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
@@ -17,7 +16,7 @@ const MobileNavigation = () => {
     <div className="sm:hidden">
       <Sheet>
         <SheetTrigger asChild>
-          <Image
+          <img
             className="invert-colors"
             src={"/icons/hamburger.svg"}
             height={23}
@@ -29,7 +28,7 @@ const MobileNavigation = () => {
           <SheetTitle className="hidden">Are you absolutely sure?</SheetTitle>
           <SheetClose asChild>
             <Link href={"/"} className="flex items-center gap-1">
-              <Image
+              <img
                 src={"/images/site-logo.svg"}
                 width={23}
                 height={23}
