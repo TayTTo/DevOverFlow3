@@ -14,6 +14,7 @@ Moving DevOverFlow3 from Next.js 15 to TanStack Start (Vite).
 - [07 — Next.js metadata → TanStack head()](tanstack-start-migration/07-next-metadata-to-head.md)
 - [08 — "Not Found" on the root URL](tanstack-start-migration/08-not-found-at-root-url.md)
 - [09 — Why CSS needs ?url + links + HeadContent (and what Scripts does)](tanstack-start-migration/09-css-and-scripts-in-root.md)
+- [10 — Why renaming a route file fixes createFileRoute("...") by itself](tanstack-start-migration/10-route-generator-rewrites-paths.md)
 
 ## tanstack-migration-steps/
 Step-by-step plan to migrate DevOverFlow3 from Next.js 15 to TanStack Start. Do in order.
