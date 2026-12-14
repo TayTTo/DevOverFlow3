@@ -9,50 +9,68 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as rootIndexRouteImport } from './routes/(root)/index'
+import { Route as MainIndexRouteImport } from './routes/_main/index'
+import { Route as MainIndex1RouteImport } from './routes/_main/index1'
 
-const rootIndexRoute = rootIndexRouteImport.update({
-  id: '/(root)/',
+const MainIndexRoute = MainIndexRouteImport.update({
+  id: '/_main/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MainIndex1Route = MainIndex1RouteImport.update({
+  id: '/_main/index1',
+  path: '/index1',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof rootIndexRoute
+  '/index1': typeof MainIndex1Route
+  '/': typeof MainIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof rootIndexRoute
+  '/index1': typeof MainIndex1Route
+  '/': typeof MainIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/(root)/': typeof rootIndexRoute
+  '/_main/index1': typeof MainIndex1Route
+  '/_main/': typeof MainIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/index1' | '/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/(root)/'
+  to: '/index1' | '/'
+  id: '__root__' | '/_main/index1' | '/_main/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  rootIndexRoute: typeof rootIndexRoute
+  MainIndex1Route: typeof MainIndex1Route
+  MainIndexRoute: typeof MainIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/(root)/': {
-      id: '/(root)/'
+    '/_main/': {
+      id: '/_main/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof rootIndexRouteImport
+      preLoaderRoute: typeof MainIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_main/index1': {
+      id: '/_main/index1'
+      path: '/index1'
+      fullPath: '/index1'
+      preLoaderRoute: typeof MainIndex1RouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  rootIndexRoute: rootIndexRoute,
+  MainIndex1Route: MainIndex1Route,
+  MainIndexRoute: MainIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

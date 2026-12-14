@@ -1,4 +1,6 @@
 // import QuestionCard from "@/components/cards/QuestionCard";
+import { createFileRoute } from '@tanstack/react-router'
+
 // import HomeFilter from "@/components/filter/HomeFilter";
 // import LocalSearch from "@/components/search/LocalSearch";
 import { Button } from "@/components/ui/button";
@@ -109,9 +111,7 @@ const questions = [
 
 export default Home; */
 
-import { createFileRoute } from "@tanstack/react-router";
-
-export const Route = createFileRoute("/(root)/")({
+export const Route = createFileRoute("/_main/")({
   component: Home,
 });
 
