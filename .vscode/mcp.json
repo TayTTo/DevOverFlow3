@@ -5,11 +5,11 @@
       "command": "repowise",
       "args": [
         "mcp",
-        "/home/kenguin/projects/DevOverFlow3",
+        "/home/zen/project/DevOverFlow3",
         "--transport",
         "stdio"
       ],
-      "description": "repowise: codebase intelligence \u2014 docs, graph, git signals, dead code, decisions"
+      "description": "repowise: this repo's dependency graph, git history and recorded decisions, so your agent reads less and answers from evidence"
     }
   }
 }
