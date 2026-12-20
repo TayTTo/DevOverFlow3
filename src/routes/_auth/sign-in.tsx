@@ -14,7 +14,8 @@ function SignIn() {
         formType="SIGN_IN"
         schema={signInSchema}
         defaultValues={{ email: '', password: '' }}
-        onSubmit={signInWithCredentials}
+        // Server functions take { data }: this call runs on the server.
+        onSubmit={(data) => signInWithCredentials({ data })}
       />
     </div>
   )

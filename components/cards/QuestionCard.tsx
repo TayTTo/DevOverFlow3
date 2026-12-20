@@ -1,5 +1,5 @@
 import ROUTES from "@/constansts/routes";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import TagCard from "./TagCard";
 import Metric from "../Metric";
 import { getTimeStamp } from "@/lib/utils";
@@ -18,7 +18,7 @@ const QuestionCard = ({
 						<span className="subtle-regular text-dark200_light900 line-clamp-1 flex-1">
 							{createdAt.toString()}
 						</span>
-						<Link href={ROUTES.QUESTION(_id)}>
+						<Link to={ROUTES.QUESTION(_id)}>
 							<h3 className="sm:h3-semibold base-semibold text-dark200_light900 line-clamp-1 flex-1">
 								{title}
 							</h3>
@@ -46,7 +46,7 @@ const QuestionCard = ({
 					<Metric
 						imgUrl="/icons/like.svg"
 						alt="like"
-						value={author.name}
+						value={upvotes}
 						title=" votes "
 						textStyles="small-medium text-dark400_light800"
 					/>

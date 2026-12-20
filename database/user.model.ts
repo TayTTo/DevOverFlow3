@@ -1,4 +1,6 @@
-import { Document, model, models, Schema } from "mongoose";
+import mongoose, { type Document } from "mongoose";
+// mongoose is CommonJS: Vite's server can't read its named exports, so take them from the default export.
+const { model, models, Schema } = mongoose;
 
 export interface IUser {
   name: string,

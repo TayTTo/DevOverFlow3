@@ -1,13 +1,12 @@
-"use client";
 import React from "react";
 import { sideBarLinks } from "@/constansts";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
+import { Link, useLocation } from "@tanstack/react-router";
 import { SheetClose } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 const NavLinks = ({ isMobileNav = false }: { isMobileNav?: boolean }) => {
-	const pathname = usePathname();
+	// usePathname() → useLocation; `select` picks just the field we need.
+	const pathname = useLocation({ select: (location) => location.pathname });
 	return (
 		<div className="flex flex-col gap-4">
 			{sideBarLinks.map((item) => {
@@ -18,7 +17,7 @@ const NavLinks = ({ isMobileNav = false }: { isMobileNav?: boolean }) => {
 				const LinkComponent = (
 					<Link
 						key={itemKey}
-						href={item.route}
+						to={item.route}
 						className={cn(
 							isActive
 								? "primary-gradient rounded-lg text-light-900"

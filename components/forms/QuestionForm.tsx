@@ -1,4 +1,3 @@
-"use client";
 import { AskQuestionSchema } from "@/lib/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -14,16 +13,16 @@ import {
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
 
-import { forwardRef, useRef } from "react";
-import { type MDXEditorMethods, type MDXEditorProps } from "@mdxeditor/editor";
-import dynamic from "next/dynamic";
+import { lazy, Suspense, useRef } from "react";
+import type { MDXEditorMethods } from "@mdxeditor/editor";
+import { ClientOnly } from "@tanstack/react-router";
 import { z } from "zod";
 import TagCard from "../cards/TagCard";
 
-const Editor = dynamic(() => import("@/components/editor"), {
-  // Make sure we turn SSR off
-  ssr: false,
-});
+// next/dynamic(..., { ssr: false }) → React.lazy + <ClientOnly>.
+// lazy() loads the editor's code only when it is first rendered;
+// <ClientOnly> skips it during server rendering (the editor needs `window`).
+const Editor = lazy(() => import("@/components/editor"));
 
 const QuestionForm = () => {
   const form = useForm<z.infer<typeof AskQuestionSchema>>({
@@ -113,11 +112,15 @@ const QuestionForm = () => {
                 </p>
               </FormLabel>
               <FormControl>
-                <Editor
-                  value={field.value}
-                  editorRef={editorRef}
-                  fieldChange={field.onChange}
-                />
+                <ClientOnly fallback={<div className="min-h-[350px]" />}>
+                  <Suspense fallback={<div className="min-h-[350px]" />}>
+                    <Editor
+                      value={field.value}
+                      editorRef={editorRef}
+                      fieldChange={field.onChange}
+                    />
+                  </Suspense>
+                </ClientOnly>
               </FormControl>
               <FormDescription className="body-regular mt-2.5 text-light-500">
                 Introduce the problem and expand on what you've put in the

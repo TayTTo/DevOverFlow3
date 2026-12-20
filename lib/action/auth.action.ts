@@ -1,97 +1,94 @@
-import { ActionResponse, ErrorResponse } from "@/types/global";
+import { createServerFn } from "@tanstack/react-start";
+import bcrypt from "bcryptjs";
+import mongoose from "mongoose";
+
+import Account from "@/database/account.model";
+import User from "@/database/user.model";
 import action from "../handlers/action";
 import handleError from "../handlers/error";
-import { signInSchema, signUpSchema } from "../validation";
-import mongoose from "mongoose";
-import User from "@/database/user.model";
-import bcrypt from "bcryptjs";
-import Account from "@/database/account.model";
-import { redirect } from "next/navigation";
-import { signIn } from "next-auth/react";
 import { NotFoundError } from "../http-errors";
+import { signInSchema, signUpSchema } from "../validation";
 
-export async function signUpWithCredentials(
-	params: AuthCredentials,
-): Promise<ActionResponse> {
-	const validationResult = await action({ params, schema: signUpSchema });
+// PATTERN: server function = Next.js "use server" action.
+// The handler body only ever runs on the server (so mongoose/bcrypt are safe here).
+// In the browser, calling signUpWithCredentials({ data }) becomes a fetch to the
+// server, and the handler's return value comes back as the result.
+//
+// .validator() declares the input type. Real validation (zod) still happens in action().
 
-	if (validationResult instanceof Error) {
-		return handleError(validationResult) as ErrorResponse;
-	}
+export const signUpWithCredentials = createServerFn({ method: "POST" })
+  .validator((data: AuthCredentials) => data)
+  .handler(async ({ data: params }): Promise<ActionResponse> => {
+    const validationResult = await action({ params, schema: signUpSchema });
+    if (validationResult instanceof Error) {
+      return handleError(validationResult) as ErrorResponse;
+    }
 
-	const { name, username, email, password } = validationResult.params!;
+    const { name, username, email, password } = validationResult.params!;
 
-	const session = await mongoose.startSession();
-	session.startTransaction();
+    const session = await mongoose.startSession();
+    session.startTransaction();
 
-	try {
-		const existingUser = await User.findOne({ email });
-		if (existingUser) {
-			throw new Error("User already exists");
-		}
+    try {
+      const existingUser = await User.findOne({ email }).session(session);
+      if (existingUser) throw new Error("User already exists");
 
-		const existingUsername = await User.findOne({ username });
-		if (existingUsername) {
-			throw new Error("Username already exist");
-		}
+      const existingUsername = await User.findOne({ username }).session(session);
+      if (existingUsername) throw new Error("Username already exist");
 
-		const hashedPassword = await bcrypt.hash(password, 12);
+      const hashedPassword = await bcrypt.hash(password, 12);
 
-		const [newUser] = await User.create([{ username, name, email }]);
+      const [newUser] = await User.create([{ username, name, email }], { session });
+      await Account.create(
+        [
+          {
+            userId: newUser._id,
+            name,
+            provider: "credentials",
+            providerAccountId: email,
+            password: hashedPassword,
+          },
+        ],
+        { session },
+      );
 
-		await Account.create({
-			userId: newUser._id,
-			name,
-			provider: "credentials",
-			providerAccountId: email,
-			password: hashedPassword,
-		});
-		await signIn("credentials", { email, password, redirect: false });
+      await session.commitTransaction();
+      // TODO(step 07 auth): start a login session (cookie) here.
+      return { success: true };
+    } catch (error) {
+      await session.abortTransaction();
+      return handleError(error) as ErrorResponse;
+    } finally {
+      await session.endSession();
+    }
+  });
 
-		return { success: true };
-	} catch (error) {
-		await session.abortTransaction();
+export const signInWithCredentials = createServerFn({ method: "POST" })
+  .validator((data: Pick<AuthCredentials, "email" | "password">) => data)
+  .handler(async ({ data: params }): Promise<ActionResponse> => {
+    const validationResult = await action({ params, schema: signInSchema });
+    if (validationResult instanceof Error) {
+      return handleError(validationResult) as ErrorResponse;
+    }
 
-		return handleError(error) as ErrorResponse;
-	} finally {
-		await session.endSession();
-	}
-}
+    const { email, password } = validationResult.params!;
 
-export async function signInWithCredentials(
-	params: Pick<AuthCredentials, "email" | "password">,
-): Promise<ActionResponse> {
-	const validationResult = await action({ params, schema: signInSchema });
+    try {
+      const existingUser = await User.findOne({ email });
+      if (!existingUser) throw new NotFoundError("User");
 
-	if (validationResult instanceof Error) {
-		return handleError(validationResult) as ErrorResponse;
-	}
+      const existingAccount = await Account.findOne({
+        provider: "credentials",
+        providerAccountId: email,
+      });
+      if (!existingAccount) throw new NotFoundError("Account");
 
-	const { email, password } = validationResult.params!;
+      const passwordMatch = await bcrypt.compare(password, existingAccount.password);
+      if (!passwordMatch) throw new Error("Password does not match");
 
-	try {
-		const existingUser = await User.findOne({ email });
-
-		if (!existingUser) throw new NotFoundError("User");
-
-		const existingAccount = await Account.findOne({
-			provider: "credentials",
-			providerAccountId: email,
-		});
-
-		if (!existingAccount) throw new NotFoundError("Account");
-
-		const passwordMatch = await bcrypt.compare(
-			password,
-			existingAccount.password,
-		);
-
-		if (!passwordMatch) throw new Error("Password does not match");
-
-		await signIn("credentials", { email, password, redirect: false });
-
-		return { success: true };
-	} catch (error) {
-		return handleError(error) as ErrorResponse;
-	}
-}
+      // TODO(step 07 auth): start a login session (cookie) here.
+      return { success: true };
+    } catch (error) {
+      return handleError(error) as ErrorResponse;
+    }
+  });

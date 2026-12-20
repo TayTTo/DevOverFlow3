@@ -1,4 +1,4 @@
-import Link from "next/link"
+import { Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button"
 import {
@@ -27,7 +27,7 @@ const MobileNavigation = () => {
         <SheetContent side="left" className="flex-col px-4 py-4">
           <SheetTitle className="hidden">Are you absolutely sure?</SheetTitle>
           <SheetClose asChild>
-            <Link href={"/"} className="flex items-center gap-1">
+            <Link to={"/"} className="flex items-center gap-1">
               <img
                 src={"/images/site-logo.svg"}
                 width={23}
@@ -46,12 +46,12 @@ const MobileNavigation = () => {
               <NavLinks isMobileNav />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Link href={ROUTES.SIGN_IN}>
+              <Link to={ROUTES.SIGN_IN}>
                 <Button className="w-full small-medium light-border-2 btn-tertiary text-dark400_light900 min-h-[41px] rounded-lg border px-4 py-3 shadow-none">
                   <span className="primary-text-gradient">Log in</span>
                 </Button>
               </Link>
-              <Link href={ROUTES.SIGN_UP}>
+              <Link to={ROUTES.SIGN_UP}>
                 <Button className="w-full small-medium light-border-2 btn-tertiary text-dark400_light900 min-h-[41px] rounded-lg border px-4 py-3 shadow-none">
                   Sign up
                 </Button>

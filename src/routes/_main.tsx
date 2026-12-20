@@ -1,25 +1,30 @@
+import { createFileRoute, Outlet } from '@tanstack/react-router'
 import LeftSideBar from '@/components/navigation/LeftSideBar'
 import Navbar from '@/components/navigation/navbar'
 import RightSideBar from '@/components/navigation/RightSideBar'
-import type { ReactNode } from 'react'
 
-const RootLayout = ({ children }: { children: ReactNode }) => {
+// PATTERN: pathless layout route.
+// The leading "_" keeps "main" out of the URL. Every file in src/routes/_main/
+// renders inside <Outlet /> below: /tags → _main/tags.tsx, / → _main/index.tsx.
+export const Route = createFileRoute('/_main')({
+  component: MainLayout,
+})
+
+function MainLayout() {
   return (
-    <>
-      <main className='background-light850_dark100 relative'>
-        <div>
-          <Navbar />
-        </div>
-        <div className='flex'>
-          <LeftSideBar />
-          <section className='flex flex-col lg:pl-[266] sm:pl-[80] background-light900_dark200 light-border min-h-screen pt-[108px] w-full min-lg:pr-[332]'>
-            <div className='mx-auto w-full max-w-5xl'>{children}</div>
-          </section>
-          <RightSideBar />
-        </div>
-      </main>
-    </>
+    <main className='background-light850_dark100 relative'>
+      <div>
+        <Navbar />
+      </div>
+      <div className='flex'>
+        <LeftSideBar />
+        <section className='flex flex-col lg:pl-[266] sm:pl-[80] background-light900_dark200 light-border min-h-screen pt-[108px] w-full min-lg:pr-[332]'>
+          <div className='mx-auto w-full max-w-5xl'>
+            <Outlet />
+          </div>
+        </section>
+        <RightSideBar />
+      </div>
+    </main>
   )
 }
-
-export default RootLayout
