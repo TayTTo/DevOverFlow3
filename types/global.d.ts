@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+// No imports in this file: that keeps it a *global* declaration file, so
+// Question, Tag, ActionResponse, ... are available everywhere without importing.
 
 interface Tag {
   _id: string,
@@ -36,5 +37,5 @@ type ActionResponse<T = null> = {
 type SuccessResponse<T = null> = ActionResponse<T> & { success: true };
 type ErrorResponse = ActionResponse<undefined> & { success: false };
 
-type APIErrorResponse = NextResponse<ErrorResponse>;
-type APIResponse<T = null> = NextResponse<SuccessResponse<T> | ErrorResponse>;
+type APIErrorResponse = Response;
+type APIResponse = Response;

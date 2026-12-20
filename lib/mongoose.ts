@@ -1,4 +1,4 @@
-import mongoose, { Mongoose } from 'mongoose';
+import mongoose, { type Mongoose } from 'mongoose';
 
 const MONGODB_URI = process.env.MONGODB_URI as string;
 
@@ -7,7 +7,7 @@ if (!MONGODB_URI) {
 }
 
 interface MongooseCache {
-  conn: Mongoose;
+  conn: Mongoose | null;
   promise: Promise<Mongoose> | null;
 }
 

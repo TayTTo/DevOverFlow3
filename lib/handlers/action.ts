@@ -1,9 +1,8 @@
-"use server";
+// Shared helper for server functions: validate input, (later) check auth, connect to the DB.
+// No "use server" here: it is a plain helper, only imported by server-only code.
 
 import { ZodError, ZodSchema } from "zod";
 import { UnauthorizedError, ValidationError } from "../http-errors";
-import { Session } from "inspector/promises";
-import { auth } from "@/auth";
 import dbConnect from "../mongoose";
 
 type ActionOptions<T> = {
@@ -30,13 +29,11 @@ async function action<T>({
 		}
 	}
 
-	let session: Session | null = null;
+	// TODO(step 07 auth): read the logged-in session here. Until then, any
+	// action that requires a user is rejected.
+	const session = null;
 	if (authorize) {
-		session = await auth();
-
-		if (!session) {
-			return new UnauthorizedError();
-		}
+		return new UnauthorizedError();
 	}
 	await dbConnect();
 	return { params, session };

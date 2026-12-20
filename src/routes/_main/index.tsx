@@ -1,132 +1,58 @@
-// import QuestionCard from "@/components/cards/QuestionCard";
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
+import { z } from 'zod'
 
-// import HomeFilter from "@/components/filter/HomeFilter";
-// import LocalSearch from "@/components/search/LocalSearch";
-import { Button } from "@/components/ui/button";
-import ROUTES from "@/constansts/routes";
-import Link from "next/link";
-import React from "react";
+import QuestionCard from '@/components/cards/QuestionCard'
+import HomeFilter from '@/components/filter/HomeFilter'
+import LocalSearch from '@/components/search/LocalSearch'
+import { Button } from '@/components/ui/button'
+import { findQuestions } from '@/lib/mock-questions'
 
-const questions = [
-	{
-		_id: "1",
-		title: "How to learn React?",
-		description: "I want to learn React, can anyone help me?",
-		tags: [
-			{
-				_id: "1",
-				name: "React",
-			},
-			{
-				_id: "2",
-				name: "Javascript",
-			},
-		],
-		author: {
-			_id: "1",
-			name: "Duy Anh",
-      image:"https://img.freepik.com/premium-vector/avatar-icon0002_750950-43.jpg"
-		},
-		upvotes: 10,
-		answer: 5,
-		views: 1000,
-		createdAt: new Date(),
-	},
-	{
-		_id: "2",
-		title: "Best practices for Node.js error handling?",
-		description:
-			"What are some recommended ways to handle errors effectively in a Node.js application?",
-		tags: [
-			{
-				_id: "3",
-				name: "C++",
-			},
-			{
-				_id: "4",
-				name: "C",
-			},
-			{
-				_id: "5",
-				name: "Node",
-			},
-		],
-		author: {
-			_id: "2",
-			name: "Linh Chi",
-      image:"https://img.freepik.com/premium-vector/avatar-icon0002_750950-43.jpg"
-		},
-		upvotes: 10,
-		answer: 5,
-		views: 1000,
-		createdAt: new Date(),
-	},
-];
+// PATTERN: typed search params.
+// Next.js gave you `searchParams` as loose strings. TanStack validates the URL
+// (?query=react&filter=javascript) with this schema, so `query` and `filter`
+// are typed everywhere: in the loader, in Route.useSearch(), and in <Link search>.
+const homeSearchSchema = z.object({
+  query: z.string().optional(),
+  filter: z.string().optional(),
+})
 
-/* interface SearchParams {
-	searchParams: Promise<{ [key: string]: string }>;
-}  */
-/* const Home = async ({ searchParams }: SearchParams) => {
-  const session = await auth();
-  console.log("Session: ", session);
-	const { query = "", filter = "" } = await searchParams;
-	const filteredQuestions = questions.filter((question) => {
-		const matchedQuery = question.title
-			.toLowerCase()
-			.includes(query.toLowerCase());
-		const matchedFilter = question.tags[0].name
-			.toLowerCase()
-			.includes(filter.toLowerCase());
-		return matchedQuery && matchedFilter;
-	});
-	console.log(filteredQuestions);
-	return (
-		<>
-			<section className="flex flex-col-reverse sm:flex-row justify-between w-full sm:items-center">
-				<h1 className="h1-bold text-dark100_light900">All questions</h1>
-				<Button
-					className="primary-gradient min-h-[46px] px-4 py-3 text-light-900"
-					asChild
-				>
-					<Link href={ROUTES.ASK_QUESTION}>Ask a question</Link>
-				</Button>
-			</section>
-			<section className="mt-11">
-				<LocalSearch
-					route="/"
-					placeholder="Search questions..."
-					otherClasses="flex-1"
-				/>
-				<HomeFilter />
-			</section>
-			<div className="mt-10 flex flex-col">
-				{filteredQuestions.map((question) => {
-					return <QuestionCard key={question._id} question={question} />;
-				})}
-			</div>
-		</>
-	);
-};
+export const Route = createFileRoute('/_main/')({
+  validateSearch: homeSearchSchema,
 
-export default Home; */
+  // PATTERN: loader = data for the page, fetched before it renders.
+  // `loaderDeps` says which search params the loader uses, so the loader
+  // re-runs when ?query or ?filter changes.
+  loaderDeps: ({ search }) => ({ query: search.query, filter: search.filter }),
+  loader: ({ deps }) => ({ questions: findQuestions(deps) }),
 
-export const Route = createFileRoute("/_main/")({
   component: Home,
-});
+})
 
 function Home() {
+  // Whatever the loader returned, fully typed.
+  const { questions } = Route.useLoaderData()
+
   return (
-		<>
-			<section className="flex flex-col-reverse sm:flex-row justify-between w-full sm:items-center">
-				<h1 className="h1-bold text-dark100_light900">All questions</h1>
-				<Button
-					className="primary-gradient min-h-[46px] px-4 py-3 text-light-900"
-					asChild
-				>
-        <a>Hello</a>
-				</Button>
-			</section>
-		</>
+    <>
+      <section className="flex flex-col-reverse sm:flex-row justify-between w-full sm:items-center">
+        <h1 className="h1-bold text-dark100_light900">All questions</h1>
+        <Button className="primary-gradient min-h-[46px] px-4 py-3 text-light-900" asChild>
+          {/* PATTERN: <Link to>. `to` is checked against your routes. */}
+          <Link to="/ask-question">Ask a question</Link>
+        </Button>
+      </section>
+      <section className="mt-11">
+        <LocalSearch placeholder="Search questions..." otherClasses="flex-1" />
+        <HomeFilter />
+      </section>
+      <div className="mt-10 flex flex-col gap-6">
+        {questions.length === 0 && (
+          <p className="paragraph-regular text-dark400_light700">No questions found.</p>
+        )}
+        {questions.map((question) => (
+          <QuestionCard key={question._id} question={question} />
+        ))}
+      </div>
+    </>
   )
 }

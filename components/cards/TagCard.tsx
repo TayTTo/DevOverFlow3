@@ -1,6 +1,6 @@
 import ROUTES from "@/constansts/routes";
 import { getDeviconClassName } from "@/lib/utils";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import React from "react";
 import { Badge } from "../ui/badge";
 
@@ -60,7 +60,7 @@ const TagCard = ({
         <button onClick={handleClick} className="flex justify-between gap-2">{Content}</button>
       </>
     ) : (
-      <Link href={ROUTES.TAGS(_id)} className="flex justify-between gap-2">
+      <Link to={ROUTES.TAGS(_id)} className="flex justify-between gap-2">
         {Content}
       </Link>
     );

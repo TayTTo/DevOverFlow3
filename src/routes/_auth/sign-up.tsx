@@ -14,7 +14,7 @@ function SignUp() {
         formType="SIGN_UP"
         schema={signUpSchema}
         defaultValues={{ email: '', password: '', username: '', name: '' }}
-        onSubmit={signUpWithCredentials}
+        onSubmit={(data) => signUpWithCredentials({ data })}
       />
     </div>
   )

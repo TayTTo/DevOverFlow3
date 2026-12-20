@@ -1,4 +1,3 @@
-import { NextResponse } from "next/server";
 import { RequestError, ValidationError } from "../http-errors";
 import { ZodError } from "zod";
 
@@ -17,7 +16,8 @@ const formatResponse = (
       details: errors,
     }
   };
-  return responseType === "api" ? NextResponse.json(responseContent, {status}) :  { status, ...responseContent };
+  // NextResponse.json → Response.json (the web standard, same arguments)
+  return responseType === "api" ? Response.json(responseContent, { status }) : { status, ...responseContent };
 }
 
 const handleError = (error: unknown, responseType: ResponseType = "server") => {

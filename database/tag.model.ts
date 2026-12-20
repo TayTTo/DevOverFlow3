@@ -1,4 +1,5 @@
-import { model, models, Schema, Types } from "mongoose";
+import mongoose, { type Types } from "mongoose";
+const { model, models, Schema } = mongoose;
 
 export interface ITag {
   name: string,

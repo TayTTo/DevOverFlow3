@@ -1,4 +1,5 @@
-import { Document, model, models, Schema, Types } from "mongoose";
+import mongoose, { type Document, type Types } from "mongoose";
+const { model, models, Schema } = mongoose;
 
 export interface IAccount {
   userId: Types.ObjectId;

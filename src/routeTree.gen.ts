@@ -17,10 +17,22 @@ import { Route as MainIndexRouteImport } from './routes/_main/index'
 import { Route as MainAskQuestionRouteImport } from './routes/_main/ask-question'
 import { Route as MainCollectionsRouteImport } from './routes/_main/collections'
 import { Route as MainCommunityRouteImport } from './routes/_main/community'
-import { Route as MainIndex1RouteImport } from './routes/_main/index1'
 import { Route as MainJobsRouteImport } from './routes/_main/jobs'
-import { Route as MainProfileRouteImport } from './routes/_main/profile'
-import { Route as MainTagsRouteImport } from './routes/_main/tags'
+import { Route as MainProfileIndexRouteImport } from './routes/_main/profile/index'
+import { Route as MainProfileIdRouteImport } from './routes/_main/profile/$id'
+import { Route as MainQuestionIdRouteImport } from './routes/_main/question/$id'
+import { Route as MainTagsIndexRouteImport } from './routes/_main/tags/index'
+import { Route as MainTagsIdRouteImport } from './routes/_main/tags/$id'
+import { Route as ApiAccountsIndexRouteImport } from './routes/api/accounts/index'
+import { Route as ApiAccountsIdRouteImport } from './routes/api/accounts/$id'
+import { Route as ApiAccountsProviderRouteImport } from './routes/api/accounts/provider'
+import { Route as ApiAuthSigninWithOauthRouteImport } from './routes/api/auth/signin-with-oauth'
+import { Route as ApiTicketsIndexRouteImport } from './routes/api/tickets/index'
+import { Route as ApiTicketsIdRouteImport } from './routes/api/tickets/$id'
+import { Route as ApiTicketsSearchRouteImport } from './routes/api/tickets/search'
+import { Route as ApiUsersIndexRouteImport } from './routes/api/users/index'
+import { Route as ApiUsersIdRouteImport } from './routes/api/users/$id'
+import { Route as ApiUsersEmailRouteImport } from './routes/api/users/email'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
@@ -59,16 +71,20 @@ const MainCommunityRoute = MainCommunityRouteImport.update({
   id: '/community',
   path: '/community',
   getParentRoute: () => MainRoute,
+<<<<<<< HEAD
 } as any)
 const MainIndex1Route = MainIndex1RouteImport.update({
   id: '/index1',
   path: '/index1',
   getParentRoute: () => MainRoute,
+=======
+>>>>>>> 017cb6cf7f02040ecd6dd9c4146b642fb64c2cf1
 } as any)
 const MainJobsRoute = MainJobsRouteImport.update({
   id: '/jobs',
   path: '/jobs',
   getParentRoute: () => MainRoute,
+<<<<<<< HEAD
 } as any)
 const MainProfileRoute = MainProfileRouteImport.update({
   id: '/profile',
@@ -79,6 +95,83 @@ const MainTagsRoute = MainTagsRouteImport.update({
   id: '/tags',
   path: '/tags',
   getParentRoute: () => MainRoute,
+=======
+} as any)
+const MainProfileIndexRoute = MainProfileIndexRouteImport.update({
+  id: '/profile/',
+  path: '/profile/',
+  getParentRoute: () => MainRoute,
+} as any)
+const MainProfileIdRoute = MainProfileIdRouteImport.update({
+  id: '/profile/$id',
+  path: '/profile/$id',
+  getParentRoute: () => MainRoute,
+} as any)
+const MainQuestionIdRoute = MainQuestionIdRouteImport.update({
+  id: '/question/$id',
+  path: '/question/$id',
+  getParentRoute: () => MainRoute,
+} as any)
+const MainTagsIndexRoute = MainTagsIndexRouteImport.update({
+  id: '/tags/',
+  path: '/tags/',
+  getParentRoute: () => MainRoute,
+} as any)
+const MainTagsIdRoute = MainTagsIdRouteImport.update({
+  id: '/tags/$id',
+  path: '/tags/$id',
+  getParentRoute: () => MainRoute,
+} as any)
+const ApiAccountsIndexRoute = ApiAccountsIndexRouteImport.update({
+  id: '/api/accounts/',
+  path: '/api/accounts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAccountsIdRoute = ApiAccountsIdRouteImport.update({
+  id: '/api/accounts/$id',
+  path: '/api/accounts/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAccountsProviderRoute = ApiAccountsProviderRouteImport.update({
+  id: '/api/accounts/provider',
+  path: '/api/accounts/provider',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSigninWithOauthRoute = ApiAuthSigninWithOauthRouteImport.update({
+  id: '/api/auth/signin-with-oauth',
+  path: '/api/auth/signin-with-oauth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTicketsIndexRoute = ApiTicketsIndexRouteImport.update({
+  id: '/api/tickets/',
+  path: '/api/tickets/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTicketsIdRoute = ApiTicketsIdRouteImport.update({
+  id: '/api/tickets/$id',
+  path: '/api/tickets/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTicketsSearchRoute = ApiTicketsSearchRouteImport.update({
+  id: '/api/tickets/search',
+  path: '/api/tickets/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUsersIndexRoute = ApiUsersIndexRouteImport.update({
+  id: '/api/users/',
+  path: '/api/users/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUsersIdRoute = ApiUsersIdRouteImport.update({
+  id: '/api/users/$id',
+  path: '/api/users/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUsersEmailRoute = ApiUsersEmailRouteImport.update({
+  id: '/api/users/email',
+  path: '/api/users/email',
+  getParentRoute: () => rootRouteImport,
+>>>>>>> 017cb6cf7f02040ecd6dd9c4146b642fb64c2cf1
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -88,10 +181,22 @@ export interface FileRoutesByFullPath {
   '/ask-question': typeof MainAskQuestionRoute
   '/collections': typeof MainCollectionsRoute
   '/community': typeof MainCommunityRoute
-  '/index1': typeof MainIndex1Route
   '/jobs': typeof MainJobsRoute
-  '/profile': typeof MainProfileRoute
-  '/tags': typeof MainTagsRoute
+  '/profile/$id': typeof MainProfileIdRoute
+  '/question/$id': typeof MainQuestionIdRoute
+  '/tags/$id': typeof MainTagsIdRoute
+  '/api/accounts/$id': typeof ApiAccountsIdRoute
+  '/api/accounts/provider': typeof ApiAccountsProviderRoute
+  '/api/auth/signin-with-oauth': typeof ApiAuthSigninWithOauthRoute
+  '/api/tickets/$id': typeof ApiTicketsIdRoute
+  '/api/tickets/search': typeof ApiTicketsSearchRoute
+  '/api/users/$id': typeof ApiUsersIdRoute
+  '/api/users/email': typeof ApiUsersEmailRoute
+  '/profile/': typeof MainProfileIndexRoute
+  '/tags/': typeof MainTagsIndexRoute
+  '/api/accounts/': typeof ApiAccountsIndexRoute
+  '/api/tickets/': typeof ApiTicketsIndexRoute
+  '/api/users/': typeof ApiUsersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof MainIndexRoute
@@ -100,10 +205,22 @@ export interface FileRoutesByTo {
   '/ask-question': typeof MainAskQuestionRoute
   '/collections': typeof MainCollectionsRoute
   '/community': typeof MainCommunityRoute
-  '/index1': typeof MainIndex1Route
   '/jobs': typeof MainJobsRoute
-  '/profile': typeof MainProfileRoute
-  '/tags': typeof MainTagsRoute
+  '/profile/$id': typeof MainProfileIdRoute
+  '/question/$id': typeof MainQuestionIdRoute
+  '/tags/$id': typeof MainTagsIdRoute
+  '/api/accounts/$id': typeof ApiAccountsIdRoute
+  '/api/accounts/provider': typeof ApiAccountsProviderRoute
+  '/api/auth/signin-with-oauth': typeof ApiAuthSigninWithOauthRoute
+  '/api/tickets/$id': typeof ApiTicketsIdRoute
+  '/api/tickets/search': typeof ApiTicketsSearchRoute
+  '/api/users/$id': typeof ApiUsersIdRoute
+  '/api/users/email': typeof ApiUsersEmailRoute
+  '/profile': typeof MainProfileIndexRoute
+  '/tags': typeof MainTagsIndexRoute
+  '/api/accounts': typeof ApiAccountsIndexRoute
+  '/api/tickets': typeof ApiTicketsIndexRoute
+  '/api/users': typeof ApiUsersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -114,11 +231,23 @@ export interface FileRoutesById {
   '/_main/ask-question': typeof MainAskQuestionRoute
   '/_main/collections': typeof MainCollectionsRoute
   '/_main/community': typeof MainCommunityRoute
-  '/_main/index1': typeof MainIndex1Route
   '/_main/jobs': typeof MainJobsRoute
-  '/_main/profile': typeof MainProfileRoute
-  '/_main/tags': typeof MainTagsRoute
   '/_main/': typeof MainIndexRoute
+  '/_main/profile/$id': typeof MainProfileIdRoute
+  '/_main/question/$id': typeof MainQuestionIdRoute
+  '/_main/tags/$id': typeof MainTagsIdRoute
+  '/api/accounts/$id': typeof ApiAccountsIdRoute
+  '/api/accounts/provider': typeof ApiAccountsProviderRoute
+  '/api/auth/signin-with-oauth': typeof ApiAuthSigninWithOauthRoute
+  '/api/tickets/$id': typeof ApiTicketsIdRoute
+  '/api/tickets/search': typeof ApiTicketsSearchRoute
+  '/api/users/$id': typeof ApiUsersIdRoute
+  '/api/users/email': typeof ApiUsersEmailRoute
+  '/_main/profile/': typeof MainProfileIndexRoute
+  '/_main/tags/': typeof MainTagsIndexRoute
+  '/api/accounts/': typeof ApiAccountsIndexRoute
+  '/api/tickets/': typeof ApiTicketsIndexRoute
+  '/api/users/': typeof ApiUsersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -129,10 +258,22 @@ export interface FileRouteTypes {
     | '/ask-question'
     | '/collections'
     | '/community'
-    | '/index1'
     | '/jobs'
-    | '/profile'
-    | '/tags'
+    | '/profile/$id'
+    | '/question/$id'
+    | '/tags/$id'
+    | '/api/accounts/$id'
+    | '/api/accounts/provider'
+    | '/api/auth/signin-with-oauth'
+    | '/api/tickets/$id'
+    | '/api/tickets/search'
+    | '/api/users/$id'
+    | '/api/users/email'
+    | '/profile/'
+    | '/tags/'
+    | '/api/accounts/'
+    | '/api/tickets/'
+    | '/api/users/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -141,10 +282,22 @@ export interface FileRouteTypes {
     | '/ask-question'
     | '/collections'
     | '/community'
-    | '/index1'
     | '/jobs'
+    | '/profile/$id'
+    | '/question/$id'
+    | '/tags/$id'
+    | '/api/accounts/$id'
+    | '/api/accounts/provider'
+    | '/api/auth/signin-with-oauth'
+    | '/api/tickets/$id'
+    | '/api/tickets/search'
+    | '/api/users/$id'
+    | '/api/users/email'
     | '/profile'
     | '/tags'
+    | '/api/accounts'
+    | '/api/tickets'
+    | '/api/users'
   id:
     | '__root__'
     | '/_auth'
@@ -154,16 +307,41 @@ export interface FileRouteTypes {
     | '/_main/ask-question'
     | '/_main/collections'
     | '/_main/community'
-    | '/_main/index1'
     | '/_main/jobs'
-    | '/_main/profile'
-    | '/_main/tags'
     | '/_main/'
+    | '/_main/profile/$id'
+    | '/_main/question/$id'
+    | '/_main/tags/$id'
+    | '/api/accounts/$id'
+    | '/api/accounts/provider'
+    | '/api/auth/signin-with-oauth'
+    | '/api/tickets/$id'
+    | '/api/tickets/search'
+    | '/api/users/$id'
+    | '/api/users/email'
+    | '/_main/profile/'
+    | '/_main/tags/'
+    | '/api/accounts/'
+    | '/api/tickets/'
+    | '/api/users/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AuthRoute: typeof AuthRouteWithChildren
   MainRoute: typeof MainRouteWithChildren
+<<<<<<< HEAD
+=======
+  ApiAccountsIdRoute: typeof ApiAccountsIdRoute
+  ApiAccountsProviderRoute: typeof ApiAccountsProviderRoute
+  ApiAuthSigninWithOauthRoute: typeof ApiAuthSigninWithOauthRoute
+  ApiTicketsIdRoute: typeof ApiTicketsIdRoute
+  ApiTicketsSearchRoute: typeof ApiTicketsSearchRoute
+  ApiUsersIdRoute: typeof ApiUsersIdRoute
+  ApiUsersEmailRoute: typeof ApiUsersEmailRoute
+  ApiAccountsIndexRoute: typeof ApiAccountsIndexRoute
+  ApiTicketsIndexRoute: typeof ApiTicketsIndexRoute
+  ApiUsersIndexRoute: typeof ApiUsersIndexRoute
+>>>>>>> 017cb6cf7f02040ecd6dd9c4146b642fb64c2cf1
 }
 
 declare module '@tanstack/react-router' {
@@ -223,6 +401,7 @@ declare module '@tanstack/react-router' {
       fullPath: '/community'
       preLoaderRoute: typeof MainCommunityRouteImport
       parentRoute: typeof MainRoute
+<<<<<<< HEAD
     }
     '/_main/index1': {
       id: '/_main/index1'
@@ -230,6 +409,8 @@ declare module '@tanstack/react-router' {
       fullPath: '/index1'
       preLoaderRoute: typeof MainIndex1RouteImport
       parentRoute: typeof MainRoute
+=======
+>>>>>>> 017cb6cf7f02040ecd6dd9c4146b642fb64c2cf1
     }
     '/_main/jobs': {
       id: '/_main/jobs'
@@ -238,9 +419,10 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MainJobsRouteImport
       parentRoute: typeof MainRoute
     }
-    '/_main/profile': {
-      id: '/_main/profile'
+    '/_main/profile/': {
+      id: '/_main/profile/'
       path: '/profile'
+<<<<<<< HEAD
       fullPath: '/profile'
       preLoaderRoute: typeof MainProfileRouteImport
       parentRoute: typeof MainRoute
@@ -251,6 +433,109 @@ declare module '@tanstack/react-router' {
       fullPath: '/tags'
       preLoaderRoute: typeof MainTagsRouteImport
       parentRoute: typeof MainRoute
+=======
+      fullPath: '/profile/'
+      preLoaderRoute: typeof MainProfileIndexRouteImport
+      parentRoute: typeof MainRoute
+    }
+    '/_main/profile/$id': {
+      id: '/_main/profile/$id'
+      path: '/profile/$id'
+      fullPath: '/profile/$id'
+      preLoaderRoute: typeof MainProfileIdRouteImport
+      parentRoute: typeof MainRoute
+    }
+    '/_main/question/$id': {
+      id: '/_main/question/$id'
+      path: '/question/$id'
+      fullPath: '/question/$id'
+      preLoaderRoute: typeof MainQuestionIdRouteImport
+      parentRoute: typeof MainRoute
+    }
+    '/_main/tags/': {
+      id: '/_main/tags/'
+      path: '/tags'
+      fullPath: '/tags/'
+      preLoaderRoute: typeof MainTagsIndexRouteImport
+      parentRoute: typeof MainRoute
+    }
+    '/_main/tags/$id': {
+      id: '/_main/tags/$id'
+      path: '/tags/$id'
+      fullPath: '/tags/$id'
+      preLoaderRoute: typeof MainTagsIdRouteImport
+      parentRoute: typeof MainRoute
+    }
+    '/api/accounts/': {
+      id: '/api/accounts/'
+      path: '/api/accounts'
+      fullPath: '/api/accounts/'
+      preLoaderRoute: typeof ApiAccountsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/accounts/$id': {
+      id: '/api/accounts/$id'
+      path: '/api/accounts/$id'
+      fullPath: '/api/accounts/$id'
+      preLoaderRoute: typeof ApiAccountsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/accounts/provider': {
+      id: '/api/accounts/provider'
+      path: '/api/accounts/provider'
+      fullPath: '/api/accounts/provider'
+      preLoaderRoute: typeof ApiAccountsProviderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/signin-with-oauth': {
+      id: '/api/auth/signin-with-oauth'
+      path: '/api/auth/signin-with-oauth'
+      fullPath: '/api/auth/signin-with-oauth'
+      preLoaderRoute: typeof ApiAuthSigninWithOauthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/tickets/': {
+      id: '/api/tickets/'
+      path: '/api/tickets'
+      fullPath: '/api/tickets/'
+      preLoaderRoute: typeof ApiTicketsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/tickets/$id': {
+      id: '/api/tickets/$id'
+      path: '/api/tickets/$id'
+      fullPath: '/api/tickets/$id'
+      preLoaderRoute: typeof ApiTicketsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/tickets/search': {
+      id: '/api/tickets/search'
+      path: '/api/tickets/search'
+      fullPath: '/api/tickets/search'
+      preLoaderRoute: typeof ApiTicketsSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/users/': {
+      id: '/api/users/'
+      path: '/api/users'
+      fullPath: '/api/users/'
+      preLoaderRoute: typeof ApiUsersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/users/$id': {
+      id: '/api/users/$id'
+      path: '/api/users/$id'
+      fullPath: '/api/users/$id'
+      preLoaderRoute: typeof ApiUsersIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/users/email': {
+      id: '/api/users/email'
+      path: '/api/users/email'
+      fullPath: '/api/users/email'
+      preLoaderRoute: typeof ApiUsersEmailRouteImport
+      parentRoute: typeof rootRouteImport
+>>>>>>> 017cb6cf7f02040ecd6dd9c4146b642fb64c2cf1
     }
   }
 }
@@ -271,22 +556,51 @@ interface MainRouteChildren {
   MainAskQuestionRoute: typeof MainAskQuestionRoute
   MainCollectionsRoute: typeof MainCollectionsRoute
   MainCommunityRoute: typeof MainCommunityRoute
+<<<<<<< HEAD
   MainIndex1Route: typeof MainIndex1Route
   MainJobsRoute: typeof MainJobsRoute
   MainProfileRoute: typeof MainProfileRoute
   MainTagsRoute: typeof MainTagsRoute
   MainIndexRoute: typeof MainIndexRoute
+=======
+  MainJobsRoute: typeof MainJobsRoute
+  MainIndexRoute: typeof MainIndexRoute
+  MainProfileIdRoute: typeof MainProfileIdRoute
+  MainQuestionIdRoute: typeof MainQuestionIdRoute
+  MainTagsIdRoute: typeof MainTagsIdRoute
+  MainProfileIndexRoute: typeof MainProfileIndexRoute
+  MainTagsIndexRoute: typeof MainTagsIndexRoute
+>>>>>>> 017cb6cf7f02040ecd6dd9c4146b642fb64c2cf1
 }
 
 const MainRouteChildren: MainRouteChildren = {
   MainAskQuestionRoute: MainAskQuestionRoute,
   MainCollectionsRoute: MainCollectionsRoute,
   MainCommunityRoute: MainCommunityRoute,
-  MainIndex1Route: MainIndex1Route,
   MainJobsRoute: MainJobsRoute,
-  MainProfileRoute: MainProfileRoute,
-  MainTagsRoute: MainTagsRoute,
   MainIndexRoute: MainIndexRoute,
+  MainProfileIdRoute: MainProfileIdRoute,
+  MainQuestionIdRoute: MainQuestionIdRoute,
+  MainTagsIdRoute: MainTagsIdRoute,
+  MainProfileIndexRoute: MainProfileIndexRoute,
+  MainTagsIndexRoute: MainTagsIndexRoute,
+}
+
+const MainRouteWithChildren = MainRoute._addFileChildren(MainRouteChildren)
+
+const rootRouteChildren: RootRouteChildren = {
+  AuthRoute: AuthRouteWithChildren,
+  MainRoute: MainRouteWithChildren,
+  ApiAccountsIdRoute: ApiAccountsIdRoute,
+  ApiAccountsProviderRoute: ApiAccountsProviderRoute,
+  ApiAuthSigninWithOauthRoute: ApiAuthSigninWithOauthRoute,
+  ApiTicketsIdRoute: ApiTicketsIdRoute,
+  ApiTicketsSearchRoute: ApiTicketsSearchRoute,
+  ApiUsersIdRoute: ApiUsersIdRoute,
+  ApiUsersEmailRoute: ApiUsersEmailRoute,
+  ApiAccountsIndexRoute: ApiAccountsIndexRoute,
+  ApiTicketsIndexRoute: ApiTicketsIndexRoute,
+  ApiUsersIndexRoute: ApiUsersIndexRoute,
 }
 
 const MainRouteWithChildren = MainRoute._addFileChildren(MainRouteChildren)

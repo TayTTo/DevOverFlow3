@@ -1,5 +1,5 @@
 import ROUTES from "@/constansts/routes";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import React from "react";
 import TagCard from "../cards/TagCard";
 
@@ -36,7 +36,7 @@ const RightSideBar = () => {
 					{hotQuestions.map(({ _id, title }) => {
 						return (
 							<div key={_id}>
-								<Link href={ROUTES.PROFILE(_id)} className="flex">
+								<Link to={ROUTES.PROFILE(_id)} className="flex">
 									<p>{title}</p>
 									<img
 										src={"/icons/chevron-right.svg"}

@@ -1,41 +1,35 @@
-"use client";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate, useSearch } from "@tanstack/react-router";
 import { Input } from "../ui/input";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { formUrlQuery, removeUrlQuery } from "@/lib/url";
 
 interface searchProps {
-  route: string;
   placeholder: string;
   otherClasses: string;
 }
 
-const LocalSearch = ({ route, placeholder, otherClasses }: searchProps) => {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const queryParam = searchParams.get("query") || "";
-  const [searchQuery, setSearchQuery] = useState(queryParam);
+const LocalSearch = ({ placeholder, otherClasses }: searchProps) => {
+  const navigate = useNavigate();
+  // `strict: false` lets a shared component read search params of whatever page it is on.
+  const query = useSearch({ strict: false, select: (search) => search.query ?? "" });
+  const [searchQuery, setSearchQuery] = useState(query);
+
   useEffect(() => {
-    const debounceFn = setTimeout(() => {
-      if (searchQuery) {
-        const newUrl = formUrlQuery(
-          searchParams.toString(),
-          "query",
-          searchQuery,
-        );
-        console.log(newUrl);
-        router.push(newUrl, { scroll: false });
-      } else {
-        if (pathname === route) {
-          const newUrl = removeUrlQuery(searchParams.toString(), ["query"]);
-          router.push(newUrl, { scroll: false });
-        }
-      }
+    if (searchQuery === query) return;
+
+    const debounce = setTimeout(() => {
+      // Search params are an object, not a string: no formUrlQuery/removeUrlQuery needed.
+      // to: "." = stay on this page; `undefined` removes the param from the URL.
+      navigate({
+        to: ".",
+        search: (prev) => ({ ...prev, query: searchQuery || undefined }),
+        replace: true,
+        resetScroll: false,
+      });
     }, 300);
 
-    return () => clearTimeout(debounceFn);
-  }, [searchParams, searchQuery, router, route, pathname]);
+    return () => clearTimeout(debounce);
+  }, [searchQuery, query, navigate]);
+
   return (
     <div className="flex items-center gap-2.5 background-light800_darkgradient rounded-[10px] border-1 p-4 h-[56px] w-full light-border-2">
       <img src={"/icons/search.svg"} alt="Search" width={20} height={20} />
@@ -43,9 +37,7 @@ const LocalSearch = ({ route, placeholder, otherClasses }: searchProps) => {
         value={searchQuery}
         placeholder={placeholder}
         className={`border-none shadow-none no-focus outline-none ${otherClasses}`}
-        onChange={(e) => {
-          setSearchQuery(e.target.value);
-        }}
+        onChange={(e) => setSearchQuery(e.target.value)}
       />
     </div>
   );

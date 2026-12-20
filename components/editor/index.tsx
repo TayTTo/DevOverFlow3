@@ -42,7 +42,7 @@ const Editor = ({
 	editorRef,
 	fieldChange,
 	...props
-}: Props & MDXEditorProps) => {
+}: Props & Omit<MDXEditorProps, "markdown">) => {
 	return (
 		<MDXEditor
 			markdown={value}
