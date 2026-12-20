@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthRouteImport } from './routes/_auth'
+import { Route as MainRouteImport } from './routes/_main'
 import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
 import { Route as AuthSignUpRouteImport } from './routes/_auth/sign-up'
 import { Route as MainIndexRouteImport } from './routes/_main/index'
@@ -25,6 +26,10 @@ const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MainRoute = MainRouteImport.update({
+  id: '/_main',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthSignInRoute = AuthSignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
@@ -36,44 +41,44 @@ const AuthSignUpRoute = AuthSignUpRouteImport.update({
   getParentRoute: () => AuthRoute,
 } as any)
 const MainIndexRoute = MainIndexRouteImport.update({
-  id: '/_main/',
+  id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => MainRoute,
 } as any)
 const MainAskQuestionRoute = MainAskQuestionRouteImport.update({
-  id: '/_main/ask-question',
+  id: '/ask-question',
   path: '/ask-question',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => MainRoute,
 } as any)
 const MainCollectionsRoute = MainCollectionsRouteImport.update({
-  id: '/_main/collections',
+  id: '/collections',
   path: '/collections',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => MainRoute,
 } as any)
 const MainCommunityRoute = MainCommunityRouteImport.update({
-  id: '/_main/community',
+  id: '/community',
   path: '/community',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => MainRoute,
 } as any)
 const MainIndex1Route = MainIndex1RouteImport.update({
-  id: '/_main/index1',
+  id: '/index1',
   path: '/index1',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => MainRoute,
 } as any)
 const MainJobsRoute = MainJobsRouteImport.update({
-  id: '/_main/jobs',
+  id: '/jobs',
   path: '/jobs',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => MainRoute,
 } as any)
 const MainProfileRoute = MainProfileRouteImport.update({
-  id: '/_main/profile',
+  id: '/profile',
   path: '/profile',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => MainRoute,
 } as any)
 const MainTagsRoute = MainTagsRouteImport.update({
-  id: '/_main/tags',
+  id: '/tags',
   path: '/tags',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => MainRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -103,6 +108,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_auth': typeof AuthRouteWithChildren
+  '/_main': typeof MainRouteWithChildren
   '/_auth/sign-in': typeof AuthSignInRoute
   '/_auth/sign-up': typeof AuthSignUpRoute
   '/_main/ask-question': typeof MainAskQuestionRoute
@@ -142,6 +148,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_auth'
+    | '/_main'
     | '/_auth/sign-in'
     | '/_auth/sign-up'
     | '/_main/ask-question'
@@ -156,14 +163,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   AuthRoute: typeof AuthRouteWithChildren
-  MainAskQuestionRoute: typeof MainAskQuestionRoute
-  MainCollectionsRoute: typeof MainCollectionsRoute
-  MainCommunityRoute: typeof MainCommunityRoute
-  MainIndex1Route: typeof MainIndex1Route
-  MainJobsRoute: typeof MainJobsRoute
-  MainProfileRoute: typeof MainProfileRoute
-  MainTagsRoute: typeof MainTagsRoute
-  MainIndexRoute: typeof MainIndexRoute
+  MainRoute: typeof MainRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -173,6 +173,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_main': {
+      id: '/_main'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof MainRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth/sign-in': {
@@ -194,56 +201,56 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof MainIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof MainRoute
     }
     '/_main/ask-question': {
       id: '/_main/ask-question'
       path: '/ask-question'
       fullPath: '/ask-question'
       preLoaderRoute: typeof MainAskQuestionRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof MainRoute
     }
     '/_main/collections': {
       id: '/_main/collections'
       path: '/collections'
       fullPath: '/collections'
       preLoaderRoute: typeof MainCollectionsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof MainRoute
     }
     '/_main/community': {
       id: '/_main/community'
       path: '/community'
       fullPath: '/community'
       preLoaderRoute: typeof MainCommunityRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof MainRoute
     }
     '/_main/index1': {
       id: '/_main/index1'
       path: '/index1'
       fullPath: '/index1'
       preLoaderRoute: typeof MainIndex1RouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof MainRoute
     }
     '/_main/jobs': {
       id: '/_main/jobs'
       path: '/jobs'
       fullPath: '/jobs'
       preLoaderRoute: typeof MainJobsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof MainRoute
     }
     '/_main/profile': {
       id: '/_main/profile'
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof MainProfileRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof MainRoute
     }
     '/_main/tags': {
       id: '/_main/tags'
       path: '/tags'
       fullPath: '/tags'
       preLoaderRoute: typeof MainTagsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof MainRoute
     }
   }
 }
@@ -260,8 +267,18 @@ const AuthRouteChildren: AuthRouteChildren = {
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
-const rootRouteChildren: RootRouteChildren = {
-  AuthRoute: AuthRouteWithChildren,
+interface MainRouteChildren {
+  MainAskQuestionRoute: typeof MainAskQuestionRoute
+  MainCollectionsRoute: typeof MainCollectionsRoute
+  MainCommunityRoute: typeof MainCommunityRoute
+  MainIndex1Route: typeof MainIndex1Route
+  MainJobsRoute: typeof MainJobsRoute
+  MainProfileRoute: typeof MainProfileRoute
+  MainTagsRoute: typeof MainTagsRoute
+  MainIndexRoute: typeof MainIndexRoute
+}
+
+const MainRouteChildren: MainRouteChildren = {
   MainAskQuestionRoute: MainAskQuestionRoute,
   MainCollectionsRoute: MainCollectionsRoute,
   MainCommunityRoute: MainCommunityRoute,
@@ -270,6 +287,13 @@ const rootRouteChildren: RootRouteChildren = {
   MainProfileRoute: MainProfileRoute,
   MainTagsRoute: MainTagsRoute,
   MainIndexRoute: MainIndexRoute,
+}
+
+const MainRouteWithChildren = MainRoute._addFileChildren(MainRouteChildren)
+
+const rootRouteChildren: RootRouteChildren = {
+  AuthRoute: AuthRouteWithChildren,
+  MainRoute: MainRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
